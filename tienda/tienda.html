@@ -33,8 +33,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link rel="icon" type="image/png" href="../coralprint_logo.jpg">
-    <link rel="shortcut icon" href="../coralprint_logo.jpg">
+    <link rel="icon" type="image/png" href="/coralprint logo.png">
+    <link rel="shortcut icon" href="/coralprint logo.png">
 
     <style>
         body { font-family: 'Poppins', sans-serif; }
@@ -83,8 +83,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-24 flex items-center justify-between">
             <!-- LOGO -->
             <a href="../index.html" class="flex items-center gap-3 group">
-                <img src="../coralprint_logo.jpg" alt="Logo Coral Print"
-                     class="h-11 sm:h-16 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-105 shadow-sm bg-black"
+                <img src="/coralprint logo.png" alt="Logo Coral Print"
+                     class="h-11 sm:h-16 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-105 shadow-sm "
                      onerror="this.src='https://placehold.co/180x60/0a1f44/ffffff?text=Coral+Print'">
                 <div class="hidden sm:flex flex-col leading-tight">
                     <span class="font-extrabold text-xl tracking-tight text-coralNavy">Coral<span class="coral-text-gradient">Print</span></span>
@@ -207,7 +207,7 @@
     <!-- LÓGICA DE LA TIENDA Y CARRITO -->
     <script>
         /* ===========================
-           SONIDOS (con protección si no cargan)
+           SONIDOS (con protección de errores)
            =========================== */
         function playAddSound() {
             const sound = document.getElementById("addSound");
@@ -226,7 +226,21 @@
         }
 
         /* ===========================
-           GENERAR TIENDA (letras compactas)
+           COLORES DE ETIQUETAS
+           =========================== */
+        function getBadgeClass(etiqueta) {
+            const label = (etiqueta || "").toLowerCase();
+            if (label.includes("agotado")) return "bg-red-600 text-white";
+            if (label.includes("nuevo")) return "bg-emerald-500 text-white";
+            if (label.includes("más vendido") || label.includes("mas vendido")) return "bg-blue-600 text-white";
+            if (label.includes("oferta")) return "bg-amber-400 text-amber-950";
+            if (label.includes("popular")) return "bg-coralCyan text-white";
+            if (label.includes("premium") || label.includes("exclusivo")) return "bg-coralNavy text-white";
+            return "bg-gradient-to-r from-coralPink to-coralOrange text-white";
+        }
+
+        /* ===========================
+           GENERAR TIENDA (letras compactas + stock)
            =========================== */
         function generarProductos() {
             const tienda = document.getElementById("tienda");
@@ -241,20 +255,27 @@
                 // Escapamos comillas simples en el nombre para evitar errores en onclick
                 const safeName = p.nombre.replace(/'/g, "\\'");
                 const descripcion = p.descripcion || "Producto personalizado Coral Print.";
+                const stock = typeof p.stock === "number" ? p.stock : 99;
+                const agotado = stock <= 0;
+                const etiquetaMostrar = agotado ? "Agotado" : p.etiqueta;
+                const badgeClass = getBadgeClass(etiquetaMostrar);
 
                 tienda.innerHTML += `
-                <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg overflow-hidden border border-gray-100 product-card flex flex-col justify-between relative">
+                <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg overflow-hidden border border-gray-100 product-card flex flex-col justify-between relative ${agotado ? 'opacity-80' : ''}">
                     <div class="relative">
-                        ${p.etiqueta ? `<span class="absolute top-2 left-2 bg-gradient-to-r from-coralPink to-coralOrange text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm z-10">${p.etiqueta}</span>` : ""}
+                        ${etiquetaMostrar ? `<span class="absolute top-2 left-2 ${badgeClass} text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm z-10">${etiquetaMostrar}</span>` : ""}
                         <img src="${p.img}" alt="${p.nombre}" 
                              onerror="this.src='https://placehold.co/400x300/f1f5f9/0a1f44?text=Coral+Print'"
-                             class="w-full h-32 sm:h-40 object-cover bg-slate-100">
+                             class="w-full h-32 sm:h-40 object-cover bg-slate-100 ${agotado ? 'grayscale-[40%]' : ''}">
                     </div>
 
                     <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between">
                         <div>
                             <h3 class="text-xs sm:text-sm font-bold text-coralNavy leading-snug mb-1">${p.nombre}</h3>
-                            <p class="text-gray-500 text-[10px] sm:text-[11px] leading-relaxed mb-2">${descripcion}</p>
+                            <p class="text-gray-500 text-[10px] sm:text-[11px] leading-relaxed mb-1.5">${descripcion}</p>
+                            <p class="text-[10px] font-semibold mb-2 ${agotado ? 'text-red-600' : stock <= 3 ? 'text-amber-600' : 'text-emerald-600'}">
+                                ${agotado ? 'Sin stock' : `Disponibles: ${stock} uds.`}
+                            </p>
                         </div>
 
                         <div>
@@ -262,10 +283,15 @@
                                 <p class="text-sm sm:text-base font-extrabold text-coralPink">${Number(p.precio).toFixed(2).replace('.', ',')} €</p>
                                 ${p.precioAnterior ? `<p class="text-[10px] sm:text-xs text-gray-400 line-through">${Number(p.precioAnterior).toFixed(2).replace('.', ',')} €</p>` : ""}
                             </div>
+                            ${agotado ? `
+                            <button disabled
+                                    class="w-full bg-gray-300 text-gray-500 font-semibold py-2 rounded-xl cursor-not-allowed text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-ban text-[10px]"></i> Agotado
+                            </button>` : `
                             <button onclick="addToCartQty('${safeName}', ${p.precio}, this)"
                                     class="w-full bg-coralNavy hover:bg-coralCyan text-white font-semibold py-2 rounded-xl transition-colors text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus text-[10px]"></i> Añadir
-                            </button>
+                            </button>`}
                         </div>
                     </div>
                 </article>`;
@@ -342,12 +368,25 @@
         }
 
         function addToCartQty(name, price, btn) {
+            const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === name) : null;
+            const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
+
+            if (maxStock <= 0) {
+                showToast("Producto agotado");
+                return;
+            }
+
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem && existingItem.quantity >= maxStock) {
+                showToast(`Solo hay ${maxStock} uds. disponibles`);
+                return;
+            }
+
             btn.classList.add("add-pop");
             setTimeout(() => btn.classList.remove("add-pop"), 300);
 
             playAddSound();
 
-            const existingItem = cart.find(item => item.name === name);
             if (existingItem) {
                 existingItem.quantity += 1;
             } else {
@@ -431,8 +470,17 @@
         }
 
         function updateItemQuantity(index, amount) {
-            cart[index].quantity += amount;
-            if (cart[index].quantity <= 0) {
+            const item = cart[index];
+            if (amount > 0) {
+                const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === item.name) : null;
+                const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
+                if (item.quantity + amount > maxStock) {
+                    showToast(`Solo hay ${maxStock} uds. disponibles`);
+                    return;
+                }
+            }
+            item.quantity += amount;
+            if (item.quantity <= 0) {
                 cart.splice(index, 1);
             }
             localStorage.setItem('cartCoralPrint', JSON.stringify(cart));

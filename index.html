@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda Coral Print – Regalos Personalizados e Impresión en San Isidro</title>
-    <meta name="description" content="Tienda online de Coral Print. Llaveros, cuadros decorativos, imanes y regalos personalizados en San Isidro, sur de Tenerife.">
+    <title>Coral Print – Impresión de Fotos y Documentos en San Isidro</title>
+    <meta name="description" content="Coral Print: Tus ideas, en colores reales. Impresión premium de fotos, documentos A4 y A3, restauración de fotos antiguas y servicio rápido en San Isidro, sur de Tenerife.">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,16 +28,21 @@
             }
         }
     </script>
-
+    
     <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link rel="icon" type="image/png" href="../coralprint_logo.jpg">
-    <link rel="shortcut icon" href="../coralprint_logo.jpg">
+    <link rel="icon" type="image/png" href="/coralprint logo.png">
+    <link rel="shortcut icon" href="/coralprint logo.png">
 
     <style>
         body { font-family: 'Poppins', sans-serif; }
+        
+        /* Degradado principal inspirado en el logo de Coral Print */
+        .hero-gradient {
+            background: linear-gradient(135deg, #07132b 0%, #1d3557 35%, #ff1f6d 75%, #ff6b00 100%);
+        }
         
         .coral-text-gradient {
             background: linear-gradient(90deg, #ff1f6d, #ff6b00, #00b4d8);
@@ -45,34 +50,34 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .fade-in {
-            opacity: 0;
-            transform: translateY(15px);
-            animation: fadeInUp 0.5s ease forwards;
-        }
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
+        .card-shadow {
+            box-shadow: 0 12px 30px -8px rgba(10, 31, 68, 0.08), 0 4px 10px -4px rgba(10, 31, 68, 0.04);
         }
 
-        .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        .product-card:hover { transform: translateY(-4px); }
-
-        .add-pop { animation: popAdd 0.3s ease; }
-        @keyframes popAdd {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-            100% { transform: scale(1); }
+        /* Animación suave para el acordeón de FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease;
+        }
+        .faq-item.active .faq-content {
+            max-height: 250px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
         }
 
-        #toast.show {
-            opacity: 1;
-            transform: translate(-50%, 10px);
+        /* Animación sutil para las burbujas decorativas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
         }
-
-        .cart-anim { animation: cartOpen 0.3s ease; }
-        @keyframes cartOpen {
-            0% { transform: scale(0.9) translateY(10px); opacity: 0; }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: 2s;
         }
     </style>
 </head>
@@ -81,473 +86,473 @@
     <!-- HEADER STICKY -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-24 flex items-center justify-between">
-            <!-- LOGO -->
-            <a href="../index.html" class="flex items-center gap-3 group">
-                <img src="../coralprint_logo.jpg" alt="Logo Coral Print"
-                     class="h-11 sm:h-16 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-105 shadow-sm bg-black"
+            <!-- Logo Coral Print -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="/coralprint logo.png" alt="Coral Print Logo" 
+                     class="h-11 sm:h-16 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-105 shadow-sm "
                      onerror="this.src='https://placehold.co/180x60/0a1f44/ffffff?text=Coral+Print'">
                 <div class="hidden sm:flex flex-col leading-tight">
                     <span class="font-extrabold text-xl tracking-tight text-coralNavy">Coral<span class="coral-text-gradient">Print</span></span>
-                    <span class="text-[10px] font-semibold tracking-widest uppercase text-gray-400">Tienda Online</span>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-gray-400">Tus ideas, en colores reales</span>
                 </div>
             </a>
 
-            <!-- ICONOS + INICIO -->
+            <!-- Acciones / Redes Sociales / Tienda -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://www.facebook.com/profile.php?id=61572048155663"
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61572048155663" 
                    target="_blank" aria-label="Facebook"
                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-[#1877F2] hover:text-white 
                           text-coralNavy flex items-center justify-center transition-all shadow-sm text-sm sm:text-lg">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
 
-                <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20tengo%20una%20consulta%20sobre%20la%20tienda"
+                <!-- WhatsApp -->
+                <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20me%20gustaría%20consultar%20sobre%20una%20impresión"
                    target="_blank" aria-label="WhatsApp"
                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-emerald-500 hover:text-white 
                           text-coralNavy flex items-center justify-center transition-all shadow-sm text-sm sm:text-lg">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
 
-                <a href="../index.html"
-                   class="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-coralPink to-coralOrange hover:opacity-90 text-white 
-                          font-semibold rounded-full shadow-md shadow-pink-500/20 transition-all 
-                          transform hover:-translate-y-0.5 text-xs sm:text-base">
-                    <i class="fa-solid fa-house text-xs sm:text-base"></i>
-                    <span>Inicio</span>
-                </a>
+                <!-- Botón Tienda -->
+                <div id="boton-dinamico">
+                    <a href="tienda/tienda.html"
+                       class="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-coralCyan to-blue-600 hover:from-blue-600 hover:to-coralNavy text-white 
+                              font-semibold rounded-full shadow-md shadow-cyan-500/25 transition-all 
+                              transform hover:-translate-y-0.5 text-xs sm:text-base">
+                        <i class="fa-solid fa-shop text-xs sm:text-base"></i>
+                        <span>Tienda</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- BANNER TÍTULO TIENDA -->
-    <section class="bg-gradient-to-r from-coralDark via-coralNavy to-blue-900 text-white py-8 sm:py-12 px-4 text-center">
-        <div class="max-w-3xl mx-auto">
-            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-coralYellow text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
-                <i class="fa-solid fa-gift mr-1"></i> Regalos personalizados
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-coralYellow via-amber-400 to-coralYellow text-coralDark font-medium text-xs sm:text-sm py-2.5 px-4 border-b border-amber-300/60 shadow-inner">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
+            <i class="fa-solid fa-circle-info text-coralPink animate-pulse text-sm"></i>
+            <span><strong>Aviso importante:</strong> Servicio exclusivo online de momento. Pedidos y consultas rápidas mediante WhatsApp.</span>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative hero-gradient text-white py-14 sm:py-24 lg:py-32 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] shadow-xl">
+        <!-- Elementos decorativos estilo burbujas del logo -->
+        <div class="absolute -right-24 -bottom-24 w-72 sm:w-[34rem] h-72 sm:h-[34rem] rounded-full bg-coralCyan/25 blur-3xl pointer-events-none animate-float"></div>
+        <div class="absolute -left-24 -top-24 w-72 sm:w-[34rem] h-72 sm:h-[34rem] rounded-full bg-coralPink/25 blur-3xl pointer-events-none animate-float-delayed"></div>
+        <div class="absolute right-1/4 top-12 w-10 h-10 rounded-full bg-coralCyan/30 backdrop-blur-sm border border-white/20 hidden sm:block animate-float"></div>
+        <div class="absolute left-1/4 bottom-16 w-6 h-6 rounded-full bg-coralYellow/40 backdrop-blur-sm border border-white/20 hidden sm:block animate-float-delayed"></div>
+        
+        <div class="relative max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
+            <span class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white font-semibold text-xs sm:text-sm lg:text-base mb-6 shadow-lg">
+                <i class="fa-solid fa-bolt text-coralYellow"></i> Servicio online · Sur de Tenerife (San Isidro)
             </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Catálogo <span class="text-transparent bg-clip-text bg-gradient-to-r from-coralYellow to-cyan-300">Coral Print</span></h1>
-            <p class="text-xs sm:text-sm text-white/80 mt-2 max-w-xl mx-auto">Añade tus productos favoritos al carrito y envíanos tu pedido directamente por WhatsApp.</p>
+            
+            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight mb-4 sm:mb-6 leading-[1.15]">
+                Tus ideas, en <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-coralYellow via-amber-200 to-cyan-200">colores reales</span>
+            </h1>
+            
+            <p class="text-sm sm:text-lg lg:text-xl text-white/90 max-w-2xl mx-auto font-light mb-8 sm:mb-10 leading-relaxed px-2">
+                Revela tus mejores recuerdos, imprime documentos A4 y A3 con calidad fotográfica o confíanos la restauración de tus fotos antiguas al mejor precio.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 px-4">
+                <a href="#fotos" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-coralYellow hover:bg-amber-300 text-coralDark font-bold px-8 sm:px-10 py-3.5 sm:py-4 rounded-full shadow-lg shadow-amber-500/20 transition-all text-sm sm:text-base lg:text-lg transform hover:-translate-y-1">
+                    <span>Ver tarifas y packs</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20hacer%20un%20pedido" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold px-8 sm:px-9 py-3.5 sm:py-4 rounded-full transition-all text-sm sm:text-base lg:text-lg">
+                    <i class="fa-brands fa-whatsapp text-emerald-300 text-xl"></i>
+                    <span>Pedir por WhatsApp</span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- GRID DE PRODUCTOS -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-8 sm:py-12 pb-28">
-        <div id="tienda" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 fade-in"></div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20 space-y-16 sm:space-y-24">
+
+        <!-- FOTOS SECTION -->
+        <section id="fotos" class="scroll-mt-28">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+                <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-coralCyan/20 to-blue-100 text-coralCyan mb-4 text-2xl sm:text-3xl shadow-sm">
+                    <i class="fa-solid fa-images"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-coralNavy tracking-tight">Packs de Fotos</h2>
+                <p class="text-gray-600 text-sm sm:text-lg mt-2">Impresión fotográfica profesional en papel premium con colores vivos y duraderos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-gray-100 relative overflow-hidden group hover:border-coralCyan transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-coralCyan to-blue-600"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-4">
+                            <div>
+                                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-coralCyan bg-cyan-50 px-3 py-1 rounded-full">Clásico</span>
+                                <h3 class="text-xl sm:text-3xl font-bold text-coralNavy mt-3">Pack 10 fotos 10x15</h3>
+                                <p class="text-gray-500 text-xs sm:text-base mt-1">Formato ideal para recuerdos cotidianos.</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-3xl sm:text-5xl font-black text-coralNavy whitespace-nowrap">5 €</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-base text-gray-600 my-6 border-t border-gray-100 pt-5">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-coralTeal text-base"></i> Papel brillante o mate a elegir</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-coralTeal text-base"></i> Revelado HD de alta nitidez</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20pedir%20el%20Pack%2010%20fotos%2010x15%20(5€)" target="_blank" class="w-full block text-center bg-coralNavy hover:bg-coralCyan text-white font-semibold py-3.5 sm:py-4 rounded-2xl transition-all text-sm sm:text-base shadow-sm">
+                        Pedir este pack
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-coralPink/30 relative overflow-hidden group hover:border-coralPink transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ring-2 ring-coralPink/10">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-coralPink to-coralOrange text-white text-[10px] sm:text-xs font-bold px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider shadow-sm">Más Popular</div>
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-coralPink via-coralOrange to-coralYellow"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-4">
+                            <div>
+                                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-coralPink bg-pink-50 px-3 py-1 rounded-full">Ahorro</span>
+                                <h3 class="text-xl sm:text-3xl font-bold text-coralNavy mt-3">Pack 22 fotos 10x15</h3>
+                                <p class="text-gray-500 text-xs sm:text-base mt-1">Ideal para álbumes familiares y regalos.</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-3xl sm:text-5xl font-black text-coralPink whitespace-nowrap">10 €</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-base text-gray-600 my-6 border-t border-gray-100 pt-5">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-coralTeal text-base"></i> Papel fotográfico premium</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-coralTeal text-base"></i> Máxima relación calidad-precio</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20pedir%20el%20Pack%2022%20fotos%2010x15%20(10€)" target="_blank" class="w-full block text-center bg-gradient-to-r from-coralPink to-coralOrange hover:opacity-90 text-white font-semibold py-3.5 sm:py-4 rounded-2xl transition-all text-sm sm:text-base shadow-md shadow-pink-500/25">
+                        Pedir este pack
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCUMENTOS SECTION -->
+        <section id="documentos" class="scroll-mt-28">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+                <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 text-coralOrange mb-4 text-2xl sm:text-3xl shadow-sm">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-coralNavy tracking-tight">Impresiones A4 y A3</h2>
+                <p class="text-gray-600 text-sm sm:text-lg mt-2">Perfectas para documentos de alta calidad, pósters y fotografías grandes.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- A4 - 1 -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 transition-all group hover:border-coralCyan/50">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-bold text-coralCyan bg-cyan-50 px-2.5 py-1 rounded-full uppercase">A4</span>
+                        <h3 class="text-base sm:text-2xl font-bold text-coralNavy mt-3">1 Hoja A4</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Alta calidad.</p>
+                    </div>
+                    <div class="my-5 sm:my-8">
+                        <span class="text-2xl sm:text-4xl font-extrabold text-coralNavy whitespace-nowrap">4,50 €</span>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20imprimir%201%20A4%20(4.50€)" target="_blank" class="w-full text-center bg-slate-100 hover:bg-coralNavy hover:text-white text-coralNavy font-semibold py-3 rounded-xl transition-colors text-xs sm:text-sm">
+                        Solicitar
+                    </a>
+                </div>
+
+                <!-- A4 - 2 -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 transition-all group hover:border-coralCyan/50">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-bold text-coralCyan bg-cyan-50 px-2.5 py-1 rounded-full uppercase">A4</span>
+                        <h3 class="text-base sm:text-2xl font-bold text-coralNavy mt-3">2 Hojas A4</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Doble impresión.</p>
+                    </div>
+                    <div class="my-5 sm:my-8">
+                        <span class="text-2xl sm:text-4xl font-extrabold text-coralNavy whitespace-nowrap">8 €</span>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20imprimir%202%20A4%20(8€)" target="_blank" class="w-full text-center bg-slate-100 hover:bg-coralNavy hover:text-white text-coralNavy font-semibold py-3 rounded-xl transition-colors text-xs sm:text-sm">
+                        Solicitar
+                    </a>
+                </div>
+
+                <!-- A3 - 1 -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 transition-all group hover:border-coralOrange/50">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-bold text-coralOrange bg-orange-50 px-2.5 py-1 rounded-full uppercase">Gran Formato</span>
+                        <h3 class="text-base sm:text-2xl font-bold text-coralNavy mt-3">1 Hoja A3</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Planos y pósters.</p>
+                    </div>
+                    <div class="my-5 sm:my-8">
+                        <span class="text-2xl sm:text-4xl font-extrabold text-coralNavy whitespace-nowrap">10 €</span>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20imprimir%201%20A3%20(10€)" target="_blank" class="w-full text-center bg-slate-100 hover:bg-coralOrange hover:text-white text-coralNavy font-semibold py-3 rounded-xl transition-colors text-xs sm:text-sm">
+                        Solicitar
+                    </a>
+                </div>
+
+                <!-- A3 - 2 -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 transition-all group hover:border-coralOrange/50">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-bold text-coralOrange bg-orange-50 px-2.5 py-1 rounded-full uppercase">Gran Formato</span>
+                        <h3 class="text-base sm:text-2xl font-bold text-coralNavy mt-3">2 Hojas A3</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Ideal decoración.</p>
+                    </div>
+                    <div class="my-5 sm:my-8">
+                        <span class="text-2xl sm:text-4xl font-extrabold text-coralNavy whitespace-nowrap">18 €</span>
+                    </div>
+                    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20imprimir%202%20A3%20(18€)" target="_blank" class="w-full text-center bg-slate-100 hover:bg-coralOrange hover:text-white text-coralNavy font-semibold py-3 rounded-xl transition-colors text-xs sm:text-sm">
+                        Solicitar
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS ESPECIALES SECTION -->
+        <section id="especiales" class="scroll-mt-28">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+                <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 text-coralPink mb-4 text-2xl sm:text-3xl shadow-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-coralNavy tracking-tight">Servicios Especiales</h2>
+                <p class="text-gray-600 text-sm sm:text-lg mt-2">Soluciones profesionales adaptadas a tus necesidades específicas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                <!-- Carnet -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-gray-100 flex flex-col sm:flex-row items-center gap-5 sm:gap-8 hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-cyan-50 text-coralCyan flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div class="flex-grow text-center sm:text-left w-full">
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-coralCyan">Identificación</span>
+                        <h3 class="text-lg sm:text-2xl font-bold text-coralNavy mt-1">Foto Carnet</h3>
+                        <p class="text-gray-500 text-xs sm:text-base mt-1">Fondo blanco o azul para DNI / Pasaporte.</p>
+                        <div class="mt-5 flex items-center justify-between">
+                            <span class="text-2xl sm:text-3xl font-black text-coralNavy whitespace-nowrap">5 €</span>
+                            <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20necesito%20fotos%20carnet%20(5€)" target="_blank" class="bg-coralCyan hover:bg-blue-600 text-white text-xs sm:text-base font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm">
+                                Solicitar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restauración -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-gray-100 flex flex-col sm:flex-row items-center gap-5 sm:gap-8 hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pink-50 text-coralPink flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-photo-film"></i>
+                    </div>
+                    <div class="flex-grow text-center sm:text-left w-full">
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-coralPink">Memoria viva</span>
+                        <h3 class="text-lg sm:text-2xl font-bold text-coralNavy mt-1">Restauración de fotos</h3>
+                        <p class="text-gray-500 text-xs sm:text-base mt-1">Reparación profesional de fotos antiguas.</p>
+                        <div class="mt-5 flex items-center justify-between">
+                            <span class="text-xl sm:text-3xl font-black text-coralNavy whitespace-nowrap">Desde 5 €</span>
+                            <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20quiero%20consultar%20sobre%20la%20restauración%20de%20una%20foto%20antigua" target="_blank" class="bg-coralPink hover:bg-pink-700 text-white text-xs sm:text-base font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm">
+                                Consultar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- FAQ SECTION (Acordeón Interactivo) -->
+        <section id="faq" class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-coralCyan uppercase tracking-wider bg-cyan-50 px-4 py-1.5 rounded-full">Preguntas Frecuentes</span>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-coralNavy mt-3">Todo lo que necesitas saber</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item active bg-white rounded-2xl card-shadow border border-gray-100 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-coralNavy hover:text-coralPink transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-coralCyan"></i>
+                            ¿Cómo envío mis archivos o fotos para imprimir?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-sm text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600 text-sm sm:text-base pl-7">Puedes enviárnoslos directamente a través de nuestro botón de WhatsApp indicando el tamaño y tipo de papel deseado.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl card-shadow border border-gray-100 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-coralNavy hover:text-coralPink transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-coralCyan"></i>
+                            ¿Cuál es el tiempo de entrega en San Isidro?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-sm text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="text-gray-600 text-sm sm:text-base pl-7 pb-6">La mayoría de los pedidos están listos en poco tiempo. Consúltanos por WhatsApp para coordinar la entrega inmediata en San Isidro.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl card-shadow border border-gray-100 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-coralNavy hover:text-coralPink transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-coralCyan"></i>
+                            ¿Qué métodos de pago aceptan?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-sm text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <p class="text-gray-600 text-sm sm:text-base pl-7 pb-6">Aceptamos efectivo al recibir tu pedido y métodos digitales habituales (Bizum) coordinados por chat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFICIOS SECTION -->
+        <section id="beneficios" class="bg-coralDark text-white rounded-3xl sm:rounded-[3rem] p-8 sm:p-14 relative overflow-hidden max-w-6xl mx-auto shadow-2xl">
+            <div class="absolute -right-20 -top-20 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-coralCyan/15 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-coralPink/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">¿Por qué elegir <span class="coral-text-gradient">Coral Print</span>?</h3>
+                <p class="text-gray-400 text-sm sm:text-lg mb-10 max-w-2xl mx-auto">Nos esforzamos por ofrecerte resultados profesionales con cercanía y rapidez.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+                    <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-coralCyan/20 text-coralCyan flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base sm:text-lg text-white">Calidad fotográfica premium</h4>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Insumos de primera para colores reales y acabados impecables.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-coralTeal/20 text-coralTeal flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-person-biking"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base sm:text-lg text-white">Entrega rápida en San Isidro</h4>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Servicio ágil adaptado a tus plazos sin complicaciones.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-coralYellow/20 text-coralYellow flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base sm:text-lg text-white">Precios accesibles</h4>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Tarifas justas y packs diseñados para ahorrar.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-coralPink/20 text-coralPink flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base sm:text-lg text-white">Atención cercana</h4>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Trato humano y personalizado directo por WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- CARRITO FLOTANTE -->
-    <div id="cartBox"
-         class="fixed bottom-24 right-4 bg-white shadow-2xl rounded-2xl p-4 w-72 sm:w-80 hidden border border-gray-100 z-[999]">
-        <div class="flex items-center justify-between border-b border-gray-100 pb-2.5 mb-3">
-            <h3 class="text-base font-bold text-coralNavy flex items-center gap-2">
-                <i class="fa-solid fa-bag-shopping text-coralCyan"></i> Tu Carrito
-            </h3>
-            <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600 text-sm">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-200 py-12 sm:py-16 mt-16 text-center text-xs sm:text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 space-y-6">
+            <div class="flex flex-col justify-center items-center gap-2">
+                <img src="coralprint_logo.jpg" alt="Coral Print Logo" class="w-24 sm:w-32 h-auto rounded-2xl shadow-md bg-black object-contain" onerror="this.style.display='none'">
+                <span class="font-extrabold text-xl text-coralNavy mt-2">Coral<span class="coral-text-gradient">Print</span></span>
+                <span class="text-xs tracking-widest uppercase text-gray-400 font-medium">Tus ideas, en colores reales</span>
+            </div>
+            
+            <!-- Footer Social Media Links -->
+            <div class="flex justify-center items-center gap-4 pt-2">
+                <a href="https://www.facebook.com/profile.php?id=61572048155663" target="_blank" aria-label="Facebook" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-[#1877F2] hover:text-white text-coralNavy flex items-center justify-center transition-all text-base shadow-sm">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-gradient-to-tr hover:from-[#fdf497] hover:via-[#f58529] hover:to-[#dd2a7b] hover:text-white text-coralNavy flex items-center justify-center transition-all text-base shadow-sm">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20me%20gustaría%20consultar" target="_blank" aria-label="WhatsApp" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-emerald-500 hover:text-white text-coralNavy flex items-center justify-center transition-all text-base shadow-sm">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
 
-        <ul id="cartItems" class="text-xs text-gray-700 space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
-
-        <!-- SECCIÓN DE CUPÓN DE DESCUENTO -->
-        <div class="mt-3 pt-3 border-t border-gray-100">
-            <label for="couponInput" class="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">¿Tienes un código de descuento?</label>
-            <div class="flex gap-1.5">
-                <input type="text" id="couponInput" placeholder="Ej: CORAL10"
-                       class="flex-grow min-w-0 bg-slate-50 border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs uppercase focus:outline-none focus:border-coralCyan">
-                <button onclick="aplicarCupon()"
-                        class="bg-coralNavy hover:bg-coralCyan text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg transition shrink-0">
-                    Aplicar
+            <!-- Share Button -->
+            <div class="pt-2 flex flex-col items-center gap-2">
+                <button onclick="shareWebsite()" class="inline-flex items-center gap-2.5 bg-coralNavy hover:bg-coralPink text-white font-semibold px-7 py-3.5 rounded-full shadow-md transition-all text-xs sm:text-sm transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-share-nodes text-coralYellow text-base"></i>
+                    <span>Compartir con amigos</span>
                 </button>
             </div>
-            <div id="couponStatus" class="text-[10px] mt-1.5 font-medium hidden flex items-center justify-between">
-                <span id="couponStatusText"></span>
-                <button id="removeCouponBtn" onclick="quitarCupon()" class="text-red-500 hover:text-red-700 font-bold hidden">Quitar</button>
+
+            <div class="pt-4 border-t border-gray-100 max-w-md mx-auto">
+                <p class="font-semibold text-coralNavy text-sm sm:text-base">Coral Print – Envío incluido solo en San Isidro</p>
+                <p class="text-xs text-gray-400 mt-1">© 2026 Coral Print. Gracias por apoyar este proyecto.</p>
             </div>
         </div>
+    </footer>
 
-        <div class="border-t border-gray-100 mt-3 pt-2.5 space-y-1">
-            <p id="cartSubtotal" class="text-[11px] text-gray-500 text-right hidden"></p>
-            <p id="cartDiscount" class="text-[11px] text-emerald-600 font-semibold text-right hidden"></p>
-            <p id="cartTotal" class="font-extrabold text-sm text-coralNavy text-right"></p>
-        </div>
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20me%20gustaría%20hacer%20una%20consulta"
+       target="_blank" aria-label="Escribir por WhatsApp"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
-        <button onclick="sendCartWhatsApp()"
-                class="w-full mt-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2 shadow-sm">
-            <i class="fa-brands fa-whatsapp text-base"></i> Enviar pedido por WhatsApp
-        </button>
-        <button onclick="vaciarCarrito()"
-                class="w-full mt-2 bg-slate-100 hover:bg-red-50 hover:text-red-600 text-gray-600 font-semibold py-2 rounded-xl transition text-xs">
-            Vaciar carrito
-        </button>
-    </div>
-
-    <!-- BOTÓN FLOTANTE DEL CARRITO -->
-    <button onclick="toggleCart()" aria-label="Abrir carrito"
-            class="fixed bottom-5 right-5 bg-gradient-to-r from-coralCyan to-blue-600 hover:from-blue-600 hover:to-coralNavy text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl text-xl sm:text-2xl flex items-center justify-center z-[99999] transition-transform hover:scale-105">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span id="cartCount"
-              class="absolute -top-1 -right-1 bg-coralPink text-white text-[11px] font-bold w-6 h-6 flex items-center justify-center rounded-full shadow-md border-2 border-white">
-            0
-        </span>
-    </button>
-
-    <!-- TOAST DE NOTIFICACIÓN -->
-    <div id="toast"
-         class="fixed top-4 left-1/2 -translate-x-1/2 bg-coralNavy text-white px-5 py-2.5 rounded-xl text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-[999999]">
-    </div>
-
-    <!-- SONIDOS -->
-    <audio id="addSound" src="./sounds/add.mp3" preload="auto"></audio>
-    <audio id="clearSound" src="./sounds/clear.mp3" preload="auto"></audio>
-
-    <!-- ARCHIVO EXTERNO DE PRODUCTOS -->
-    <script src="tienda/productos.js"></script>
-
-    <!-- LÓGICA DE LA TIENDA Y CARRITO -->
+    <!-- SCRIPTS -->
     <script>
-        /* ===========================
-           COLORES DE ETIQUETAS
-           =========================== */
-        function getBadgeClass(etiqueta) {
-            const label = (etiqueta || "").toLowerCase();
-            if (label.includes("agotado")) return "bg-red-600 text-white";
-            if (label.includes("nuevo")) return "bg-emerald-500 text-white";
-            if (label.includes("más vendido") || label.includes("mas vendido")) return "bg-blue-600 text-white";
-            if (label.includes("oferta")) return "bg-amber-400 text-amber-950";
-            if (label.includes("popular")) return "bg-coralCyan text-white";
-            if (label.includes("premium") || label.includes("exclusivo")) return "bg-coralNavy text-white";
-            return "bg-gradient-to-r from-coralPink to-coralOrange text-white";
-        }
-
-        /* ===========================
-           GENERAR TIENDA (letras compactas + stock)
-           =========================== */
-        function generarProductos() {
-            const tienda = document.getElementById("tienda");
-            tienda.innerHTML = "";
-
-            if (typeof productos === "undefined" || !Array.isArray(productos)) {
-                tienda.innerHTML = `<p class="col-span-full text-center text-gray-500 text-sm py-10">No se pudo cargar el archivo <strong>productos.js</strong>.</p>`;
-                return;
-            }
-
-            productos.forEach((p) => {
-                // Escapamos comillas simples en el nombre para evitar errores en onclick
-                const safeName = p.nombre.replace(/'/g, "\\'");
-                const descripcion = p.descripcion || "Producto personalizado Coral Print.";
-                const stock = typeof p.stock === "number" ? p.stock : 99;
-                const agotado = stock <= 0;
-                const etiquetaMostrar = agotado ? "Agotado" : p.etiqueta;
-                const badgeClass = getBadgeClass(etiquetaMostrar);
-
-                tienda.innerHTML += `
-                <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg overflow-hidden border border-gray-100 product-card flex flex-col justify-between relative ${agotado ? 'opacity-80' : ''}">
-                    <div class="relative">
-                        ${etiquetaMostrar ? `<span class="absolute top-2 left-2 ${badgeClass} text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm z-10">${etiquetaMostrar}</span>` : ""}
-                        <img src="${p.img}" alt="${p.nombre}" 
-                             onerror="this.src='https://placehold.co/400x300/f1f5f9/0a1f44?text=Coral+Print'"
-                             class="w-full h-32 sm:h-40 object-cover bg-slate-100 ${agotado ? 'grayscale-[40%]' : ''}">
-                    </div>
-
-                    <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between">
-                        <div>
-                            <h3 class="text-xs sm:text-sm font-bold text-coralNavy leading-snug mb-1">${p.nombre}</h3>
-                            <p class="text-gray-500 text-[10px] sm:text-[11px] leading-relaxed mb-1.5">${descripcion}</p>
-                            <p class="text-[10px] font-semibold mb-2 ${agotado ? 'text-red-600' : stock <= 3 ? 'text-amber-600' : 'text-emerald-600'}">
-                                ${agotado ? 'Sin stock' : `Disponibles: ${stock} uds.`}
-                            </p>
-                        </div>
-
-                        <div>
-                            <div class="flex items-baseline gap-2 mb-2.5">
-                                <p class="text-sm sm:text-base font-extrabold text-coralPink">${Number(p.precio).toFixed(2).replace('.', ',')} €</p>
-                                ${p.precioAnterior ? `<p class="text-[10px] sm:text-xs text-gray-400 line-through">${Number(p.precioAnterior).toFixed(2).replace('.', ',')} €</p>` : ""}
-                            </div>
-                            ${agotado ? `
-                            <button disabled
-                                    class="w-full bg-gray-300 text-gray-500 font-semibold py-2 rounded-xl cursor-not-allowed text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-ban text-[10px]"></i> Agotado
-                            </button>` : `
-                            <button onclick="addToCartQty('${safeName}', ${p.precio}, this)"
-                                    class="w-full bg-coralNavy hover:bg-coralCyan text-white font-semibold py-2 rounded-xl transition-colors text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-plus text-[10px]"></i> Añadir
-                            </button>`}
-                        </div>
-                    </div>
-                </article>`;
+        // Acordeón para Preguntas Frecuentes
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Cerrar todos los demás
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('active');
             });
+
+            // Abrir el seleccionado si no estaba activo
+            if (!isActive) {
+                item.classList.add('active');
+            }
         }
 
-        /* ===========================
-           CARRITO Y CUPONES
-           =========================== */
-        let cart = JSON.parse(localStorage.getItem('cartCoralPrint') || '[]');
-        let activeCouponCode = localStorage.getItem('couponCoralPrint') || null;
-
-        function getCartTotals() {
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            let discount = 0;
-            let validCoupon = null;
-
-            if (activeCouponCode && typeof cupones !== "undefined" && cupones[activeCouponCode]) {
-                const c = cupones[activeCouponCode];
-                if (subtotal >= (c.minimo || 0)) {
-                    validCoupon = { code: activeCouponCode, ...c };
-                    if (c.tipo === "porcentaje") {
-                        discount = subtotal * (c.valor / 100);
-                    } else if (c.tipo === "fijo") {
-                        discount = Math.min(c.valor, subtotal);
-                    }
-                }
-            }
-
-            const total = Math.max(0, subtotal - discount);
-            return { subtotal, discount, total, validCoupon };
-        }
-
-        function aplicarCupon() {
-            const input = document.getElementById("couponInput");
-            const code = input.value.trim().toUpperCase();
-            const statusDiv = document.getElementById("couponStatus");
-            const statusText = document.getElementById("couponStatusText");
-            const removeBtn = document.getElementById("removeCouponBtn");
-
-            if (!code) return;
-
-            if (typeof cupones === "undefined" || !cupones[code]) {
-                statusDiv.classList.remove("hidden");
-                statusText.className = "text-red-500";
-                statusText.textContent = "El código no es válido.";
-                removeBtn.classList.add("hidden");
-                return;
-            }
-
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const c = cupones[code];
-            if (subtotal < (c.minimo || 0)) {
-                statusDiv.classList.remove("hidden");
-                statusText.className = "text-amber-600";
-                statusText.textContent = `Compra mínima de ${c.minimo}€ requerida.`;
-                removeBtn.classList.add("hidden");
-                return;
-            }
-
-            activeCouponCode = code;
-            localStorage.setItem('couponCoralPrint', code);
-            input.value = "";
-            updateCartUI();
-            showToast(`Cupón ${code} aplicado`);
-        }
-
-        function quitarCupon() {
-            activeCouponCode = null;
-            localStorage.removeItem('couponCoralPrint');
-            document.getElementById("couponStatus").classList.add("hidden");
-            updateCartUI();
-            showToast("Cupón eliminado");
-        }
-
-        function addToCartQty(name, price, btn) {
-            const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === name) : null;
-            const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
-
-            if (maxStock <= 0) {
-                showToast("Producto agotado");
-                return;
-            }
-
-            const existingItem = cart.find(item => item.name === name);
-            if (existingItem && existingItem.quantity >= maxStock) {
-                showToast(`Solo hay ${maxStock} uds. disponibles`);
-                return;
-            }
-
-            btn.classList.add("add-pop");
-            setTimeout(() => btn.classList.remove("add-pop"), 300);
-
-            playAddSound();
-
-            if (existingItem) {
-                existingItem.quantity += 1;
+        // Función para compartir la web
+        function shareWebsite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Coral Print – Tus ideas, en colores reales',
+                    text: '¡Hola! Echa un vistazo a Coral Print para revelar tus fotos y documentos con calidad profesional en San Isidro:',
+                    url: window.location.href,
+                }).catch(() => {});
             } else {
-                cart.push({ name, price, quantity: 1 });
+                const dummy = document.createElement('textarea');
+                document.body.appendChild(dummy);
+                dummy.value = '¡Hola! Echa un vistazo a Coral Print: ' + window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
             }
 
-            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
-            updateCartUI();
-            updateCartCount();
-            showToast(`${name} añadido`);
-            showCart();
+            const msg = document.createElement('div');
+            msg.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-coralNavy text-white px-6 py-3 rounded-2xl shadow-2xl z-50 text-xs sm:text-sm font-medium flex items-center gap-2 transition-all';
+            msg.innerHTML = '<i class="fa-solid fa-circle-check text-coralYellow text-base"></i> ¡Enlace copiado con éxito!';
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 3000);
         }
-
-        function updateCartUI() {
-            const list = document.getElementById('cartItems');
-            const subtotalEl = document.getElementById('cartSubtotal');
-            const discountEl = document.getElementById('cartDiscount');
-            const totalEl = document.getElementById('cartTotal');
-            const statusDiv = document.getElementById("couponStatus");
-            const statusText = document.getElementById("couponStatusText");
-            const removeBtn = document.getElementById("removeCouponBtn");
-
-            list.innerHTML = "";
-
-            if (cart.length === 0) {
-                list.innerHTML = `<li class="text-gray-400 text-center py-6 text-xs">Tu carrito está vacío</li>`;
-                subtotalEl.classList.add("hidden");
-                discountEl.classList.add("hidden");
-                totalEl.textContent = "Total: 0,00 €";
-                statusDiv.classList.add("hidden");
-                return;
-            }
-
-            cart.forEach((item, index) => {
-                const itemTotal = item.price * item.quantity;
-
-                list.innerHTML += `
-                    <li class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2">
-                        <div class="min-w-0">
-                            <span class="font-semibold text-coralNavy block truncate">${item.name}</span>
-                            <span class="text-[10px] text-gray-500">${item.quantity} × ${item.price.toFixed(2)} € = <strong>${itemTotal.toFixed(2)} €</strong></span>
-                        </div>
-
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button class="w-5 h-5 bg-slate-100 hover:bg-slate-200 rounded font-bold text-[11px] flex items-center justify-center"
-                                    onclick="updateItemQuantity(${index}, -1)">-</button>
-                            <span class="text-[11px] font-semibold w-4 text-center">${item.quantity}</span>
-                            <button class="w-5 h-5 bg-slate-100 hover:bg-slate-200 rounded font-bold text-[11px] flex items-center justify-center"
-                                    onclick="updateItemQuantity(${index}, 1)">+</button>
-                            <button class="text-red-400 hover:text-red-600 font-bold pl-1 text-xs"
-                                    onclick="removeItem(${index})">✕</button>
-                        </div>
-                    </li>`;
-            });
-
-            const { subtotal, discount, total, validCoupon } = getCartTotals();
-
-            if (validCoupon) {
-                subtotalEl.textContent = `Subtotal: ${subtotal.toFixed(2).replace('.', ',')} €`;
-                subtotalEl.classList.remove("hidden");
-                discountEl.textContent = `Descuento (${validCoupon.code}): -${discount.toFixed(2).replace('.', ',')} €`;
-                discountEl.classList.remove("hidden");
-                statusDiv.classList.remove("hidden");
-                statusText.className = "text-emerald-600";
-                statusText.textContent = `✓ ${validCoupon.code} (${validCoupon.descripcion})`;
-                removeBtn.classList.remove("hidden");
-            } else {
-                subtotalEl.classList.add("hidden");
-                discountEl.classList.add("hidden");
-                if (activeCouponCode && typeof cupones !== "undefined" && cupones[activeCouponCode]) {
-                    statusDiv.classList.remove("hidden");
-                    statusText.className = "text-amber-600";
-                    statusText.textContent = `Añade más para usar ${activeCouponCode} (mín. ${cupones[activeCouponCode].minimo}€)`;
-                    removeBtn.classList.remove("hidden");
-                } else {
-                    statusDiv.classList.add("hidden");
-                }
-            }
-
-            totalEl.textContent = "Total: " + total.toFixed(2).replace('.', ',') + " €";
-        }
-
-        function updateItemQuantity(index, amount) {
-            const item = cart[index];
-            if (amount > 0) {
-                const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === item.name) : null;
-                const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
-                if (item.quantity + amount > maxStock) {
-                    showToast(`Solo hay ${maxStock} uds. disponibles`);
-                    return;
-                }
-            }
-            item.quantity += amount;
-            if (item.quantity <= 0) {
-                cart.splice(index, 1);
-            }
-            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
-            updateCartUI();
-            updateCartCount();
-        }
-
-        function removeItem(index) {
-            cart.splice(index, 1);
-            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
-            updateCartUI();
-            updateCartCount();
-        }
-
-        function toggleCart() {
-            document.getElementById('cartBox').classList.toggle('hidden');
-        }
-
-        function showCart() {
-            const cartBox = document.getElementById('cartBox');
-            cartBox.classList.remove('hidden');
-            cartBox.classList.add('cart-anim');
-            setTimeout(() => cartBox.classList.remove('cart-anim'), 300);
-        }
-
-        function sendCartWhatsApp() {
-            if (cart.length === 0) return;
-
-            const fecha = new Date().toLocaleDateString();
-            const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const { subtotal, discount, total, validCoupon } = getCartTotals();
-
-            let msg = "🧾 *Ticket de Pedido – Coral Print*%0A";
-            msg += `Fecha: ${fecha}%0A`;
-            msg += `Hora: ${hora}%0A%0A`;
-            msg += "------------------------------------%0A%0A";
-
-            cart.forEach(item => {
-                const itemSubtotal = item.price * item.quantity;
-                msg += `📦 *${item.name}*%0A`;
-                msg += `   Cantidad: ${item.quantity}%0A`;
-                msg += `   Precio unidad: ${item.price.toFixed(2)} €%0A`;
-                msg += `   Subtotal: ${itemSubtotal.toFixed(2)} €%0A%0A`;
-            });
-
-            msg += "------------------------------------%0A";
-            if (validCoupon) {
-                msg += `Subtotal: ${subtotal.toFixed(2)} €%0A`;
-                msg += `🎟️ *Cupón ${validCoupon.code}:* -${discount.toFixed(2)} €%0A`;
-            }
-            msg += `🧮 *Total a pagar:* ${total.toFixed(2)} €%0A`;
-            msg += "------------------------------------%0A%0A";
-            msg += "📲 Gracias por tu pedido en Coral Print";
-
-            window.open("https://wa.me/34684792506?text=" + msg, "_blank");
-        }
-
-        function updateCartCount() {
-            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-            document.getElementById("cartCount").textContent = count;
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById("toast");
-            toast.textContent = msg;
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 1800);
-        }
-
-        function vaciarCarrito() {
-            playClearSound();
-            cart = [];
-            activeCouponCode = null;
-            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
-            localStorage.removeItem('couponCoralPrint');
-            updateCartUI();
-            updateCartCount();
-            showToast("Carrito vaciado");
-        }
-
-        // Inicializar al cargar
-        generarProductos();
-        updateCartUI();
-        updateCartCount();
     </script>
+
 </body>
 </html>
