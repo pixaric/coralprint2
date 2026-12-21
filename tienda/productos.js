@@ -12,40 +12,40 @@ const productos = [
         stock: 4,
         categoria: "personalizados",
         img: "./img_productos/llavero1.jpg",
-        etiqueta: "Más vendido",
+        etiqueta: "",
         descripcion: "Llavero madera DM3 con tu foto favorita a todo color."
     },
     {
         nombre: "Llavero Personalizado Ovalado",
         precio: 3,
-        stock: 4,
+        stock: 1,
         categoria: "personalizados",
         img: "./img_productos/llavero2.jpg",
-        etiqueta: "Más vendido",
+        etiqueta: "",
         descripcion: "Llavero madera DM3 con tu foto favorita a todo color."
     },
     {
         nombre: "Llavero Personalizado Cuadrado",
         precio: 3,
-        stock: 12,
+        stock: 4,
         categoria: "personalizados",
         img: "./img_productos/llavero3.jpg",
-        etiqueta: "Más vendido",
+        etiqueta: "",
         descripcion: "Llavero madera DM3 con tu foto favorita a todo color."
     },
     {
         nombre: "Llavero Personalizado Corazón",
         precio: 3,
-        stock: 12,
+        stock: 9,
         categoria: "personalizados",
         img: "./img_productos/llavero4.jpg",
-        etiqueta: "Más vendido",
+        etiqueta: "",
         descripcion: "Llavero madera DM3 con tu foto favorita a todo color."
     },
     {
         nombre: "Llavero Personalizado Corazón Doble",
         precio: 5,
-        stock: 12,
+        stock: 4,
         categoria: "personalizados",
         img: "./img_productos/llavero5.jpg",
         etiqueta: "Más vendido",
