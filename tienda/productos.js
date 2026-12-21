@@ -2,6 +2,7 @@
    CATÁLOGO DE PRODUCTOS - CORAL PRINT
    Para añadir un nuevo producto, copia un bloque { ... }, pégalo al final
    y separa cada bloque con una coma (,).
+   Usa categoria: "personalizados" o categoria: "no-personalizados"
    ===================================================================== */
 
 const productos = [
@@ -9,6 +10,7 @@ const productos = [
         nombre: "Llavero Personalizado",
         precio: 4,
         stock: 12,
+        categoria: "personalizados",
         img: "/img/llavero1.jpg",
         etiqueta: "Más vendido",
         descripcion: "Llavero con tu foto favorita a todo color."
@@ -17,6 +19,7 @@ const productos = [
         nombre: "Llavero Metálico Premium",
         precio: 6,
         stock: 8,
+        categoria: "personalizados",
         img: "/img/llavero2.jpg",
         etiqueta: "Nuevo",
         descripcion: "Acabado metálico elegante y duradero."
@@ -26,6 +29,7 @@ const productos = [
         precio: 12,
         precioAnterior: 15, // Opcional: muestra precio tachado
         stock: 5,
+        categoria: "personalizados",
         img: "/img/cuadro1.jpg",
         etiqueta: "Oferta",
         descripcion: "Impresión HD lista para enmarcar."
@@ -34,6 +38,7 @@ const productos = [
         nombre: "Cuadro Decorativo A3",
         precio: 18,
         stock: 0, // Ejemplo de producto agotado
+        categoria: "personalizados",
         img: "/img/cuadro2.jpg",
         etiqueta: "Popular",
         descripcion: "Gran formato para destacar tus recuerdos."
@@ -42,6 +47,7 @@ const productos = [
         nombre: "Foto Imán",
         precio: 3,
         stock: 20,
+        categoria: "personalizados",
         img: "/img/regalo1.jpg",
         etiqueta: "Más vendido",
         descripcion: "Ideal para nevera o superficies metálicas."
@@ -50,6 +56,7 @@ const productos = [
         nombre: "Mini Cuadro",
         precio: 7,
         stock: 6,
+        categoria: "personalizados",
         img: "/img/regalo2.jpg",
         etiqueta: "Nuevo",
         descripcion: "Detalle perfecto para escritorio o estantería."
@@ -58,6 +65,7 @@ const productos = [
         nombre: "Foto en Madera",
         precio: 15,
         stock: 4,
+        categoria: "personalizados",
         img: "/img/regalo3.jpg",
         etiqueta: "Premium",
         descripcion: "Acabado rústico y original en madera."
@@ -67,6 +75,7 @@ const productos = [
         precio: 20,
         precioAnterior: 24, // Opcional: muestra precio tachado
         stock: 3,
+        categoria: "personalizados",
         img: "/img/regalo4.jpg",
         etiqueta: "Oferta",
         descripcion: "Efecto brillo profundo y moderno."
@@ -75,6 +84,7 @@ const productos = [
         nombre: "Foto en Cristal",
         precio: 25,
         stock: 2,
+        categoria: "personalizados",
         img: "/img/regalo5.jpg",
         etiqueta: "Exclusivo",
         descripcion: "Regalo sofisticado de máxima nitidez."
@@ -83,9 +93,38 @@ const productos = [
         nombre: "Marco Premium",
         precio: 30,
         stock: 5,
+        categoria: "personalizados",
         img: "/img/regalo6.jpg",
         etiqueta: "Nuevo",
         descripcion: "Presentación de lujo para tus mejores fotos."
+    },
+    // --- PRODUCTOS NO PERSONALIZABLES ---
+    {
+        nombre: "Portarretrato 10x15",
+        precio: 6.50,
+        stock: 10,
+        categoria: "no-personalizados",
+        img: "/img/portarretrato.jpg",
+        etiqueta: "Nuevo",
+        descripcion: "Marco clásico listo para colocar tu foto 10x15."
+    },
+    {
+        nombre: "Pack 50 Hojas Papel Fotográfico A4",
+        precio: 14,
+        stock: 7,
+        categoria: "no-personalizados",
+        img: "/img/papel_foto.jpg",
+        etiqueta: "Oferta",
+        descripcion: "Papel brillante de alta calidad 200g a granel."
+    },
+    {
+        nombre: "Memoria USB 32GB",
+        precio: 8,
+        stock: 15,
+        categoria: "no-personalizados",
+        img: "/img/usb32.jpg",
+        etiqueta: "Más vendido",
+        descripcion: "Ideal para guardar tus fotos y documentos."
     }
 ];
 
