@@ -7,11 +7,11 @@
 
 const productos = [
     {
-        nombre: "Llavero Personalizado",
+        nombre: "Llavero Personalizado redondo",
         precio: 4,
         stock: 12,
         categoria: "personalizados",
-        img: "/img/llavero1.jpg",
+        img: "img_productos/llavero1.jpg",
         etiqueta: "Más vendido",
         descripcion: "Llavero con tu foto favorita a todo color."
     },
