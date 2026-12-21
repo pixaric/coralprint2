@@ -8,7 +8,7 @@
 const productos = [
     {
         nombre: "Llavero Personalizado Redondo",
-        precio: 3,
+        precio: 2.50,
         stock: 4,
         categoria: "personalizados",
         img: "./img_productos/llavero1.jpg",
@@ -17,7 +17,7 @@ const productos = [
     },
     {
         nombre: "Llavero Personalizado Ovalado",
-        precio: 3,
+        precio: 2.50,
         stock: 1,
         categoria: "personalizados",
         img: "./img_productos/llavero2.jpg",
@@ -26,7 +26,7 @@ const productos = [
     },
     {
         nombre: "Llavero Personalizado Cuadrado",
-        precio: 3,
+        precio: 2.50,
         stock: 4,
         categoria: "personalizados",
         img: "./img_productos/llavero3.jpg",
