@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Coral Print – Regalos Personalizados e Impresión en San Isidro</title>
+    <meta name="description" content="Tienda online de Coral Print. Llaveros, cuadros decorativos, imanes y regalos personalizados en San Isidro, sur de Tenerife.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coralNavy: '#0a1f44',      /* Azul oscuro de "Coral" */
+                        coralPink: '#ff1f6d',      /* Rosa/Magenta vibrante */
+                        coralOrange: '#ff6b00',    /* Naranja cálido */
+                        coralYellow: '#ffb703',    /* Amarillo vibrante */
+                        coralCyan: '#00b4d8',      /* Azul cian/burbujas */
+                        coralTeal: '#00c49a',      /* Verde turquesa */
+                        coralDark: '#07132b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="icon" type="image/png" href="coralprint logo.png">
+    <link rel="shortcut icon" href="coralprint logo.png">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        
+        .coral-text-gradient {
+            background: linear-gradient(90deg, #ff1f6d, #ff6b00, #00b4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .product-card:hover { transform: translateY(-4px); }
+
+        .add-pop { animation: popAdd 0.3s ease; }
+        @keyframes popAdd {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 10px);
+        }
+
+        .cart-anim { animation: cartOpen 0.3s ease; }
+        @keyframes cartOpen {
+            0% { transform: scale(0.9) translateY(10px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-900 antialiased selection:bg-coralPink selection:text-white overflow-x-hidden">
+
+    <!-- HEADER STICKY -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-24 flex items-center justify-between">
+            <!-- LOGO -->
+            <a href="../index.html" class="flex items-center gap-3 group">
+                <img src="/coralprint logo.png" alt="Logo Coral Print"
+                     class="h-11 sm:h-16 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-105 shadow-sm "
+                     onerror="this.src='https://placehold.co/180x60/0a1f44/ffffff?text=Coral+Print'">
+                <div class="hidden sm:flex flex-col leading-tight">
+                    <span class="font-extrabold text-xl tracking-tight text-coralNavy">Coral<span class="coral-text-gradient">Print</span></span>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-gray-400">Tienda Online</span>
+                </div>
+            </a>
+
+            <!-- ICONOS + INICIO -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.facebook.com/profile.php?id=61572048155663"
+                   target="_blank" aria-label="Facebook"
+                   class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-[#1877F2] hover:text-white 
+                          text-coralNavy flex items-center justify-center transition-all shadow-sm text-sm sm:text-lg">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://wa.me/34684792506?text=Hola%20Coral%20Print,%20tengo%20una%20consulta%20sobre%20la%20tienda"
+                   target="_blank" aria-label="WhatsApp"
+                   class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-emerald-500 hover:text-white 
+                          text-coralNavy flex items-center justify-center transition-all shadow-sm text-sm sm:text-lg">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="../index.html"
+                   class="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-coralPink to-coralOrange hover:opacity-90 text-white 
+                          font-semibold rounded-full shadow-md shadow-pink-500/20 transition-all 
+                          transform hover:-translate-y-0.5 text-xs sm:text-base">
+                    <i class="fa-solid fa-house text-xs sm:text-base"></i>
+                    <span>Inicio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER TÍTULO TIENDA -->
+    <section class="bg-gradient-to-r from-coralDark via-coralNavy to-blue-900 text-white py-8 sm:py-12 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-coralYellow text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-gift mr-1"></i> Regalos personalizados
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Catálogo <span class="text-transparent bg-clip-text bg-gradient-to-r from-coralYellow to-cyan-300">Coral Print</span></h1>
+            <p class="text-xs sm:text-sm text-white/80 mt-2 max-w-xl mx-auto">Añade tus productos favoritos al carrito y envíanos tu pedido directamente por WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- GRID DE PRODUCTOS -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-8 sm:py-12 pb-28">
+        <div id="tienda" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 fade-in"></div>
+    </main>
+
+    <!-- CARRITO FLOTANTE -->
+    <div id="cartBox"
+         class="fixed bottom-24 right-4 bg-white shadow-2xl rounded-2xl p-4 w-72 sm:w-80 hidden border border-gray-100 z-[999]">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2.5 mb-3">
+            <h3 class="text-base font-bold text-coralNavy flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-coralCyan"></i> Tu Carrito
+            </h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600 text-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <ul id="cartItems" class="text-xs text-gray-700 space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
+
+        <!-- SECCIÓN DE CUPÓN DE DESCUENTO -->
+        <div class="mt-3 pt-3 border-t border-gray-100">
+            <label for="couponInput" class="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">¿Tienes un código de descuento?</label>
+            <div class="flex gap-1.5">
+                <input type="text" id="couponInput" placeholder="Ej: CORAL10"
+                       class="flex-grow min-w-0 bg-slate-50 border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs uppercase focus:outline-none focus:border-coralCyan">
+                <button onclick="aplicarCupon()"
+                        class="bg-coralNavy hover:bg-coralCyan text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg transition shrink-0">
+                    Aplicar
+                </button>
+            </div>
+            <div id="couponStatus" class="text-[10px] mt-1.5 font-medium hidden flex items-center justify-between">
+                <span id="couponStatusText"></span>
+                <button id="removeCouponBtn" onclick="quitarCupon()" class="text-red-500 hover:text-red-700 font-bold hidden">Quitar</button>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-100 mt-3 pt-2.5 space-y-1">
+            <p id="cartSubtotal" class="text-[11px] text-gray-500 text-right hidden"></p>
+            <p id="cartDiscount" class="text-[11px] text-emerald-600 font-semibold text-right hidden"></p>
+            <p id="cartTotal" class="font-extrabold text-sm text-coralNavy text-right"></p>
+        </div>
+
+        <button onclick="sendCartWhatsApp()"
+                class="w-full mt-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-brands fa-whatsapp text-base"></i> Enviar pedido por WhatsApp
+        </button>
+        <button onclick="vaciarCarrito()"
+                class="w-full mt-2 bg-slate-100 hover:bg-red-50 hover:text-red-600 text-gray-600 font-semibold py-2 rounded-xl transition text-xs">
+            Vaciar carrito
+        </button>
+    </div>
+
+    <!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <button onclick="toggleCart()" aria-label="Abrir carrito"
+            class="fixed bottom-5 right-5 bg-gradient-to-r from-coralCyan to-blue-600 hover:from-blue-600 hover:to-coralNavy text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl text-xl sm:text-2xl flex items-center justify-center z-[99999] transition-transform hover:scale-105">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount"
+              class="absolute -top-1 -right-1 bg-coralPink text-white text-[11px] font-bold w-6 h-6 flex items-center justify-center rounded-full shadow-md border-2 border-white">
+            0
+        </span>
+    </button>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast"
+         class="fixed top-4 left-1/2 -translate-x-1/2 bg-coralNavy text-white px-5 py-2.5 rounded-xl text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-[999999]">
+    </div>
+
+    <!-- SONIDOS -->
+    <audio id="addSound" src="./sounds/add.mp3" preload="auto"></audio>
+    <audio id="clearSound" src="./sounds/clear.mp3" preload="auto"></audio>
+
+    <!-- ARCHIVO EXTERNO DE PRODUCTOS -->
+    <script src="./productos.js"></script>
+
+    <!-- LÓGICA DE LA TIENDA Y CARRITO -->
+    <script>
+        /* ===========================
+           SONIDOS (con protección de errores)
+           =========================== */
+        function playAddSound() {
+            const sound = document.getElementById("addSound");
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+
+        function playClearSound() {
+            const sound = document.getElementById("clearSound");
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+
+        /* ===========================
+           COLORES DE ETIQUETAS
+           =========================== */
+        function getBadgeClass(etiqueta) {
+            const label = (etiqueta || "").toLowerCase();
+            if (label.includes("agotado")) return "bg-red-600 text-white";
+            if (label.includes("nuevo")) return "bg-emerald-500 text-white";
+            if (label.includes("más vendido") || label.includes("mas vendido")) return "bg-blue-600 text-white";
+            if (label.includes("oferta")) return "bg-amber-400 text-amber-950";
+            if (label.includes("popular")) return "bg-coralCyan text-white";
+            if (label.includes("premium") || label.includes("exclusivo")) return "bg-coralNavy text-white";
+            return "bg-gradient-to-r from-coralPink to-coralOrange text-white";
+        }
+
+        /* ===========================
+           GENERAR TIENDA (letras compactas + stock)
+           =========================== */
+        function generarProductos() {
+            const tienda = document.getElementById("tienda");
+            tienda.innerHTML = "";
+
+            if (typeof productos === "undefined" || !Array.isArray(productos)) {
+                tienda.innerHTML = `<p class="col-span-full text-center text-gray-500 text-sm py-10">No se pudo cargar el archivo <strong>productos.js</strong>.</p>`;
+                return;
+            }
+
+            productos.forEach((p) => {
+                // Escapamos comillas simples en el nombre para evitar errores en onclick
+                const safeName = p.nombre.replace(/'/g, "\\'");
+                const descripcion = p.descripcion || "Producto personalizado Coral Print.";
+                const stock = typeof p.stock === "number" ? p.stock : 99;
+                const agotado = stock <= 0;
+                const etiquetaMostrar = agotado ? "Agotado" : p.etiqueta;
+                const badgeClass = getBadgeClass(etiquetaMostrar);
+
+                tienda.innerHTML += `
+                <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg overflow-hidden border border-gray-100 product-card flex flex-col justify-between relative ${agotado ? 'opacity-80' : ''}">
+                    <div class="relative">
+                        ${etiquetaMostrar ? `<span class="absolute top-2 left-2 ${badgeClass} text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm z-10">${etiquetaMostrar}</span>` : ""}
+                        <img src="${p.img}" alt="${p.nombre}" 
+                             onerror="this.src='https://placehold.co/400x300/f1f5f9/0a1f44?text=Coral+Print'"
+                             class="w-full h-32 sm:h-40 object-cover bg-slate-100 ${agotado ? 'grayscale-[40%]' : ''}">
+                    </div>
+
+                    <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between">
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-coralNavy leading-snug mb-1">${p.nombre}</h3>
+                            <p class="text-gray-500 text-[10px] sm:text-[11px] leading-relaxed mb-1.5">${descripcion}</p>
+                            <p class="text-[10px] font-semibold mb-2 ${agotado ? 'text-red-600' : stock <= 3 ? 'text-amber-600' : 'text-emerald-600'}">
+                                ${agotado ? 'Sin stock' : `Disponibles: ${stock} uds.`}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-2.5">
+                                <p class="text-sm sm:text-base font-extrabold text-coralPink">${Number(p.precio).toFixed(2).replace('.', ',')} €</p>
+                                ${p.precioAnterior ? `<p class="text-[10px] sm:text-xs text-gray-400 line-through">${Number(p.precioAnterior).toFixed(2).replace('.', ',')} €</p>` : ""}
+                            </div>
+                            ${agotado ? `
+                            <button disabled
+                                    class="w-full bg-gray-300 text-gray-500 font-semibold py-2 rounded-xl cursor-not-allowed text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-ban text-[10px]"></i> Agotado
+                            </button>` : `
+                            <button onclick="addToCartQty('${safeName}', ${p.precio}, this)"
+                                    class="w-full bg-coralNavy hover:bg-coralCyan text-white font-semibold py-2 rounded-xl transition-colors text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus text-[10px]"></i> Añadir
+                            </button>`}
+                        </div>
+                    </div>
+                </article>`;
+            });
+        }
+
+        /* ===========================
+           CARRITO Y CUPONES
+           =========================== */
+        let cart = JSON.parse(localStorage.getItem('cartCoralPrint') || '[]');
+        let activeCouponCode = localStorage.getItem('couponCoralPrint') || null;
+
+        function getCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let discount = 0;
+            let validCoupon = null;
+
+            if (activeCouponCode && typeof cupones !== "undefined" && cupones[activeCouponCode]) {
+                const c = cupones[activeCouponCode];
+                if (subtotal >= (c.minimo || 0)) {
+                    validCoupon = { code: activeCouponCode, ...c };
+                    if (c.tipo === "porcentaje") {
+                        discount = subtotal * (c.valor / 100);
+                    } else if (c.tipo === "fijo") {
+                        discount = Math.min(c.valor, subtotal);
+                    }
+                }
+            }
+
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total, validCoupon };
+        }
+
+        function aplicarCupon() {
+            const input = document.getElementById("couponInput");
+            const code = input.value.trim().toUpperCase();
+            const statusDiv = document.getElementById("couponStatus");
+            const statusText = document.getElementById("couponStatusText");
+            const removeBtn = document.getElementById("removeCouponBtn");
+
+            if (!code) return;
+
+            if (typeof cupones === "undefined" || !cupones[code]) {
+                statusDiv.classList.remove("hidden");
+                statusText.className = "text-red-500";
+                statusText.textContent = "El código no es válido.";
+                removeBtn.classList.add("hidden");
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const c = cupones[code];
+            if (subtotal < (c.minimo || 0)) {
+                statusDiv.classList.remove("hidden");
+                statusText.className = "text-amber-600";
+                statusText.textContent = `Compra mínima de ${c.minimo}€ requerida.`;
+                removeBtn.classList.add("hidden");
+                return;
+            }
+
+            activeCouponCode = code;
+            localStorage.setItem('couponCoralPrint', code);
+            input.value = "";
+            updateCartUI();
+            showToast(`Cupón ${code} aplicado`);
+        }
+
+        function quitarCupon() {
+            activeCouponCode = null;
+            localStorage.removeItem('couponCoralPrint');
+            document.getElementById("couponStatus").classList.add("hidden");
+            updateCartUI();
+            showToast("Cupón eliminado");
+        }
+
+        function addToCartQty(name, price, btn) {
+            const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === name) : null;
+            const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
+
+            if (maxStock <= 0) {
+                showToast("Producto agotado");
+                return;
+            }
+
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem && existingItem.quantity >= maxStock) {
+                showToast(`Solo hay ${maxStock} uds. disponibles`);
+                return;
+            }
+
+            btn.classList.add("add-pop");
+            setTimeout(() => btn.classList.remove("add-pop"), 300);
+
+            playAddSound();
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
+            updateCartUI();
+            updateCartCount();
+            showToast(`${name} añadido`);
+            showCart();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItems');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const discountEl = document.getElementById('cartDiscount');
+            const totalEl = document.getElementById('cartTotal');
+            const statusDiv = document.getElementById("couponStatus");
+            const statusText = document.getElementById("couponStatusText");
+            const removeBtn = document.getElementById("removeCouponBtn");
+
+            list.innerHTML = "";
+
+            if (cart.length === 0) {
+                list.innerHTML = `<li class="text-gray-400 text-center py-6 text-xs">Tu carrito está vacío</li>`;
+                subtotalEl.classList.add("hidden");
+                discountEl.classList.add("hidden");
+                totalEl.textContent = "Total: 0,00 €";
+                statusDiv.classList.add("hidden");
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+
+                list.innerHTML += `
+                    <li class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2">
+                        <div class="min-w-0">
+                            <span class="font-semibold text-coralNavy block truncate">${item.name}</span>
+                            <span class="text-[10px] text-gray-500">${item.quantity} × ${item.price.toFixed(2)} € = <strong>${itemTotal.toFixed(2)} €</strong></span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button class="w-5 h-5 bg-slate-100 hover:bg-slate-200 rounded font-bold text-[11px] flex items-center justify-center"
+                                    onclick="updateItemQuantity(${index}, -1)">-</button>
+                            <span class="text-[11px] font-semibold w-4 text-center">${item.quantity}</span>
+                            <button class="w-5 h-5 bg-slate-100 hover:bg-slate-200 rounded font-bold text-[11px] flex items-center justify-center"
+                                    onclick="updateItemQuantity(${index}, 1)">+</button>
+                            <button class="text-red-400 hover:text-red-600 font-bold pl-1 text-xs"
+                                    onclick="removeItem(${index})">✕</button>
+                        </div>
+                    </li>`;
+            });
+
+            const { subtotal, discount, total, validCoupon } = getCartTotals();
+
+            if (validCoupon) {
+                subtotalEl.textContent = `Subtotal: ${subtotal.toFixed(2).replace('.', ',')} €`;
+                subtotalEl.classList.remove("hidden");
+                discountEl.textContent = `Descuento (${validCoupon.code}): -${discount.toFixed(2).replace('.', ',')} €`;
+                discountEl.classList.remove("hidden");
+                statusDiv.classList.remove("hidden");
+                statusText.className = "text-emerald-600";
+                statusText.textContent = `✓ ${validCoupon.code} (${validCoupon.descripcion})`;
+                removeBtn.classList.remove("hidden");
+            } else {
+                subtotalEl.classList.add("hidden");
+                discountEl.classList.add("hidden");
+                if (activeCouponCode && typeof cupones !== "undefined" && cupones[activeCouponCode]) {
+                    statusDiv.classList.remove("hidden");
+                    statusText.className = "text-amber-600";
+                    statusText.textContent = `Añade más para usar ${activeCouponCode} (mín. ${cupones[activeCouponCode].minimo}€)`;
+                    removeBtn.classList.remove("hidden");
+                } else {
+                    statusDiv.classList.add("hidden");
+                }
+            }
+
+            totalEl.textContent = "Total: " + total.toFixed(2).replace('.', ',') + " €";
+        }
+
+        function updateItemQuantity(index, amount) {
+            const item = cart[index];
+            if (amount > 0) {
+                const prod = typeof productos !== "undefined" ? productos.find(p => p.nombre === item.name) : null;
+                const maxStock = prod && typeof prod.stock === "number" ? prod.stock : 99;
+                if (item.quantity + amount > maxStock) {
+                    showToast(`Solo hay ${maxStock} uds. disponibles`);
+                    return;
+                }
+            }
+            item.quantity += amount;
+            if (item.quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
+            updateCartUI();
+            updateCartCount();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
+            updateCartUI();
+            updateCartCount();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartBox').classList.toggle('hidden');
+        }
+
+        function showCart() {
+            const cartBox = document.getElementById('cartBox');
+            cartBox.classList.remove('hidden');
+            cartBox.classList.add('cart-anim');
+            setTimeout(() => cartBox.classList.remove('cart-anim'), 300);
+        }
+
+        function sendCartWhatsApp() {
+            if (cart.length === 0) return;
+
+            const fecha = new Date().toLocaleDateString();
+            const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const { subtotal, discount, total, validCoupon } = getCartTotals();
+
+            let msg = "🧾 *Ticket de Pedido – Coral Print*%0A";
+            msg += `Fecha: ${fecha}%0A`;
+            msg += `Hora: ${hora}%0A%0A`;
+            msg += "------------------------------------%0A%0A";
+
+            cart.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                msg += `📦 *${item.name}*%0A`;
+                msg += `   Cantidad: ${item.quantity}%0A`;
+                msg += `   Precio unidad: ${item.price.toFixed(2)} €%0A`;
+                msg += `   Subtotal: ${itemSubtotal.toFixed(2)} €%0A%0A`;
+            });
+
+            msg += "------------------------------------%0A";
+            if (validCoupon) {
+                msg += `Subtotal: ${subtotal.toFixed(2)} €%0A`;
+                msg += `🎟️ *Cupón ${validCoupon.code}:* -${discount.toFixed(2)} €%0A`;
+            }
+            msg += `🧮 *Total a pagar:* ${total.toFixed(2)} €%0A`;
+            msg += "------------------------------------%0A%0A";
+            msg += "📲 Gracias por tu pedido en Coral Print";
+
+            window.open("https://wa.me/34684792506?text=" + msg, "_blank");
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 1800);
+        }
+
+        function vaciarCarrito() {
+            playClearSound();
+            cart = [];
+            activeCouponCode = null;
+            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
+            localStorage.removeItem('couponCoralPrint');
+            updateCartUI();
+            updateCartCount();
+            showToast("Carrito vaciado");
+        }
+
+        // Inicializar al cargar
+        generarProductos();
+        updateCartUI();
+        updateCartCount();
+    </script>
+</body>
+</html>

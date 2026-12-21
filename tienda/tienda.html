@@ -33,8 +33,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link rel="icon" type="image/png" href="coralprint logo.png">
-    <link rel="shortcut icon" href="coralprint logo.png">
+    <link rel="icon" type="image/png" href="../coralprint_logo.jpg">
+    <link rel="shortcut icon" href="../coralprint_logo.jpg">
 
     <style>
         body { font-family: 'Poppins', sans-serif; }
@@ -536,6 +536,16 @@
             msg += "📲 Gracias por tu pedido en Coral Print";
 
             window.open("https://wa.me/34684792506?text=" + msg, "_blank");
+
+            // Vaciar el carrito automáticamente tras enviar el pedido
+            cart = [];
+            activeCouponCode = null;
+            localStorage.setItem('cartCoralPrint', JSON.stringify(cart));
+            localStorage.removeItem('couponCoralPrint');
+            updateCartUI();
+            updateCartCount();
+            document.getElementById('cartBox').classList.add('hidden');
+            showToast("Pedido enviado. Carrito vaciado.");
         }
 
         function updateCartCount() {
